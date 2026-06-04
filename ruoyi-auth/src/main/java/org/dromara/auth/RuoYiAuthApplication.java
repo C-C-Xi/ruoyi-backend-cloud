@@ -1,6 +1,7 @@
 package org.dromara.auth;
 
 import org.apache.dubbo.config.spring.context.annotation.EnableDubbo;
+import org.apache.seata.spring.boot.autoconfigure.SeataAutoConfiguration;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration;
@@ -12,7 +13,7 @@ import org.springframework.boot.context.metrics.buffering.BufferingApplicationSt
  * @author ruoyi
  */
 @EnableDubbo
-@SpringBootApplication(exclude = {DataSourceAutoConfiguration.class})
+@SpringBootApplication(exclude = {DataSourceAutoConfiguration.class, SeataAutoConfiguration.class})
 public class RuoYiAuthApplication {
     public static void main(String[] args) {
         SpringApplication application = new SpringApplication(RuoYiAuthApplication.class);

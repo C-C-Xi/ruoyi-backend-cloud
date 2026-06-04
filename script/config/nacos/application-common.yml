@@ -32,6 +32,13 @@ dubbo:
   consumer:
     # 超时时间
     timeout: 3000
+  metadata-report:
+    # Redis集群开关
+    cluster: false
+    parameters:
+      # 集群地址 cluster 为 true 生效
+      # 集群把所有Redis集群节点写到这里就行了
+      backup: 192.168.31.143:6379 #,127.0.0.1:6381
   # 自定义配置
   custom:
     # 全局请求log
@@ -103,10 +110,9 @@ spring:
   # redis通用配置 子服务可以自行配置进行覆盖
   data:
     redis:
-      host: localhost
+      host: 192.168.31.143
       port: 6379
       # redis 密码必须配置
-      password: ruoyi123
       database: 0
       # 需要使用数字
       timeout: 10000
@@ -257,6 +263,8 @@ seata:
   application-id: ${spring.application.name}
   # Seata 事务组编号，用于 TC 集群名
   tx-service-group: ${spring.application.name}-group
+  # 关闭自动配置（禁用 Seata 时避免启动报错）
+  enable-auto-data-source-proxy: false
   config:
     type: nacos
     nacos:
@@ -275,8 +283,7 @@ seata:
       username: ${spring.cloud.nacos.username}
       password: ${spring.cloud.nacos.password}
       namespace: ${spring.profiles.active}
-  # 关闭自动代理
-  enable-auto-data-source-proxy: false
+  auto-data-source-proxy: false
 
 # 多租户配置
 tenant:

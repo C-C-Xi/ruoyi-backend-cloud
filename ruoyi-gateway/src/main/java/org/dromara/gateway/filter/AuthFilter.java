@@ -31,6 +31,7 @@ public class AuthFilter {
      */
     @Bean
     public SaReactorFilter getSaReactorFilter(IgnoreWhiteProperties ignoreWhite) {
+        System.out.println("Sa-Token 全局过滤器注册"+ignoreWhite.getWhites());
         return new SaReactorFilter()
             // 拦截地址
             .addInclude("/**")
