@@ -1,0 +1,11 @@
+spring:
+  datasource:
+    dynamic:
+      primary: master
+      datasource:
+        master:
+          type: ${spring.datasource.type}
+          driver-class-name: com.mysql.cj.jdbc.Driver
+          url: ${datasource.cmall_wms.url}
+          username: ${datasource.cmall_wms.username}
+          password: ${datasource.cmall_wms.password}

@@ -105,6 +105,18 @@
             <artifactId>ruoyi-api-workflow</artifactId>
         </dependency>
 
+        <!-- OpenFeign 核心依赖 -->
+        <dependency>
+            <groupId>org.dromara</groupId>
+            <artifactId>ruoyi-common-openfeign</artifactId>
+        </dependency>
+
+        <!-- 负载均衡 -->
+        <dependency>
+            <groupId>org.dromara</groupId>
+            <artifactId>ruoyi-common-loadbalancer</artifactId>
+        </dependency>
+
     </dependencies>
 
     <build>

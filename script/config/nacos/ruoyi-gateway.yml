@@ -83,3 +83,40 @@ spring:
                 - Path=/test-mq/**
               filters:
                 - StripPrefix=1
+
+            # product服务
+            - id: ruoyi-product
+              uri: lb://ruoyi-product
+              predicates:
+                - Path=/product/**
+              filters:
+                - StripPrefix=1
+            # member服务
+            - id: ruoyi-member
+              uri: lb://ruoyi-member
+              predicates:
+                - Path=/member/**
+              filters:
+                - StripPrefix=1
+            # coupon服务
+            - id: ruoyi-coupon
+              uri: lb://ruoyi-coupon
+              predicates:
+                - Path=/coupon/**
+              filters:
+                - StripPrefix=1
+            # order服务
+            - id: ruoyi-order
+              uri: lb://ruoyi-order
+              predicates:
+                - Path=/order/**
+              filters:
+                - StripPrefix=1
+            # ware服务
+            - id: ruoyi-ware
+              uri: lb://ruoyi-ware
+              predicates:
+                - Path=/ware/**
+              filters:
+                - StripPrefix=1
+            

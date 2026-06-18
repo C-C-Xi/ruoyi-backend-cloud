@@ -20,6 +20,7 @@
         <module>ruoyi-product</module>
         <module>ruoyi-order</module>
         <module>ruoyi-ware</module>
+        <module>ruoyi-mall-starter</module>
     </modules>
 
     <artifactId>ruoyi-modules</artifactId>

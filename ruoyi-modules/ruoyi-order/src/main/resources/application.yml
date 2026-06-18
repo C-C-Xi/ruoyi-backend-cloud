@@ -1,7 +1,13 @@
 # Tomcat
 server:
   port: 9302
+logging:
+  level:
+    # 方式一：针对具体的 Feign 接口开启 DEBUG（精准排查）
+    org.dromara.common.openfeign.client: DEBUG
 
+    # 方式二：针对整个 Feign 包开启 DEBUG（排查所有 Feign 接口）
+    org.springframework.cloud.openfeign: DEBUG
 # Spring
 spring:
   application:
@@ -27,6 +33,9 @@ spring:
         # 配置组
         group: @nacos.config.group@
         namespace: ${spring.profiles.active}
+    openfeign:
+      circuitbreaker:
+        enabled: true
   config:
     import:
       - optional:nacos:application-common.yml

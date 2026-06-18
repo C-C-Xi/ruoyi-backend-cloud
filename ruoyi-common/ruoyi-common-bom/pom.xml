@@ -250,6 +250,13 @@
                 <version>${revision}</version>
             </dependency>
 
+            <!-- openfeign -->
+            <dependency>
+                <groupId>org.dromara</groupId>
+                <artifactId>ruoyi-common-openfeign</artifactId>
+                <version>${revision}</version>
+            </dependency>
+
         </dependencies>
     </dependencyManagement>
 </project>

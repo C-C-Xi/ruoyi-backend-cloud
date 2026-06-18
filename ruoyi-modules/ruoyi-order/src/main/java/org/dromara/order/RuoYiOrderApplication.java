@@ -4,12 +4,14 @@ import org.apache.dubbo.config.spring.context.annotation.EnableDubbo;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.context.metrics.buffering.BufferingApplicationStartup;
+import org.springframework.cloud.openfeign.EnableFeignClients;
 
 /**
  * 系统模块
  *
  * @author ruoyi
  */
+@EnableFeignClients(basePackages = "org.dromara.common.openfeign.client")
 @EnableDubbo
 @SpringBootApplication
 public class RuoYiOrderApplication {
